@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce Store</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            margin:0;
+            padding:20px;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .container{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:20px;
+        }
+
+        .card{
+            width:300px;
+            background:white;
+            border-radius:10px;
+            box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+            overflow:hidden;
+            padding-bottom:15px;
+        }
+
+        .card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+        }
+
+        .card-content{
+            padding:15px;
+        }
+
+        .price{
+            color:green;
+            font-size:22px;
+            font-weight:bold;
+        }
+
+        .btn{
+            background:green;
+            color:white;
+            padding:10px 15px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .btn:hover{
+            background:darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+    <div style="background:#333;color:white;padding:15px;">
+
+    <a href="/" style="color:white;text-decoration:none;margin-right:15px;">
+        Home
+    </a>
+
+    {% if user.is_authenticated %}
+
+        <span>
+            Welcome {{ user.username }}
+        </span>
+
+        &nbsp;&nbsp;
+
+        <a href="/users/logout/"
+           style="color:white;text-decoration:none;">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="/users/login/"
+           style="color:white;text-decoration:none;margin-right:15px;">
+            Login
+        </a>
+
+        <a href="/users/register/"
+           style="color:white;text-decoration:none;">
+            Register
+        </a>
+
+    {% endif %}
+
+</div>
+
+<h1>Online Shopping Store</h1>
+
+<div class="container">
+
+{% for product in products %}
+
+<div class="card">
+
+    {% if product.name == "iphone15" %}
+        <img src="https://m-cdn.phonearena.com/images/articles/405748-image/iphone-15.jpg">
+
+    {% elif product.name == "motorola edge 70 fusion" %}
+        <img src="https://cdn.beebom.com/mobile/motorola-edge-70-front-back-1.png">
+
+    {% elif product.name == "Stainless Steel Bento Lunch Box" %}
+        <img src="https://www.himarket.co.nz/cdn/shop/products/304-Stainless-Steel-Bento-Lunch-Box-Two-and-Three-Grids_13.jpg?v=1672712884">
+    {% endif %}
+
+    <div class="card-content">
+
+        <h2>
+<a href="/product/{{ product.id }}/">
+{{ product.name }}
+</a>
+</h2>
+
+        <p>{{ product.description }}</p>
+
+        <p class="price">₹{{ product.price }}</p>
+
+        <a href="/cart/">
+    <button class="btn">
+        View Cart
+    </button>
+</a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
